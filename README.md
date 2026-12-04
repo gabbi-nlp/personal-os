@@ -2,6 +2,12 @@
 
 A portfolio edition of the planning engine I built for Personal OS, my personal stewardship app. It keeps the original TypeScript rules for ranking work, estimating capacity and calculating recurring dates. A small browser demo lets you try those rules with entirely fictional tasks and calendar blocks.
 
+## Screenshots
+
+The public planning demo, shown with fictional tasks. The private dashboard is not pictured.
+
+![Personal OS portfolio demo showing available time, ranked priorities, and fictional recurring tasks](docs/screenshots/planning-demo.png)
+
 ## Try it
 
 Install Node.js 22+ and Python 3, then run:
