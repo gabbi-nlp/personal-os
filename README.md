@@ -4,9 +4,9 @@ A portfolio edition of the planning engine I built for Personal OS, my personal 
 
 ## Screenshots
 
-The public planning demo, shown with fictional tasks. The private dashboard is not pictured.
+The original Personal OS dashboard design, running locally with a fictional profile, schedule, and tasks. The runnable code in this repository is the smaller planning-engine demo, not the full dashboard.
 
-![Personal OS portfolio demo showing available time, ranked priorities, and fictional recurring tasks](docs/screenshots/planning-demo.png)
+![Original Personal OS dashboard with the sidebar, Eden’s morning brief, and a fictional schedule and task list](docs/screenshots/design-preview.jpg)
 
 ## Try it
 
