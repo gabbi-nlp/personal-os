@@ -1,16 +1,14 @@
-# Personal OS · Planning Engine
+# Personal OS
 
-A portfolio edition of the planning engine I built for Personal OS, my personal stewardship app. It keeps the original TypeScript rules for ranking work, estimating capacity and calculating recurring dates. A small browser demo lets you try those rules with entirely fictional tasks and calendar blocks.
+A portfolio edition of my personal stewardship app. This local demo uses the original TypeScript planning rules to rank tasks, estimate daily capacity, and calculate recurring dates. All tasks, names, and calendar blocks in the screenshot are fictional.
 
-## Screenshots
+## Screenshot
 
-The original Personal OS dashboard design, running locally with a fictional profile, schedule, and tasks. The runnable code in this repository is the smaller planning-engine demo, not the full dashboard.
-
-![Original Personal OS dashboard with the sidebar, Eden’s morning brief, and a fictional schedule and task list](docs/screenshots/design-preview.jpg)
+![Personal OS dashboard with three assistants, editable names, and a fictional workspace](docs/screenshots/assistant-settings.jpg)
 
 ## Try it
 
-Install Node.js 22+ and Python 3, then run:
+With Node.js 22+ and Python 3:
 
 ```sh
 npm ci
@@ -18,13 +16,22 @@ npm test
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://localhost:8000). Change the demo date to see how urgency changes. Mark a repeating task done to see its next date. Reset restores the example.
+Open [localhost:8000](http://localhost:8000). Change the planning date or complete a recurring task to see the planning engine at work.
+
+### Three assistants
+
+| Default name | Role |
+| --- | --- |
+| [Eden](docs/assistants/eden.md) | Daily Planner |
+| [Theo](docs/assistants/theo.md) | Learning Coach |
+| [Haven](docs/assistants/haven.md) | Routines Coach |
+
+Edit a name and select **Save**. Custom names stay in this browser and do not change the role. **Reset names** puts the default names back. **Preview** shows what each role can help with through a local example, not a live AI response.
 
 ## What to review
 
-- `src/lib/planner.ts`: ranks work using due dates, explicit priority and previously deferred tasks, and estimates available workday capacity.
-- `src/lib/recurrence.ts`: handles weekdays, monthly month-end behavior and custom intervals.
-- `src/demo.ts`: a small UI adapter for the original engine, with synthetic data and no external services.
-- `tests/planning.test.mjs`: checks priority ordering, recurrence and capacity.
+- `src/lib/planner.ts` and `src/lib/recurrence.ts`: the original priority, capacity, and recurrence logic.
+- `src/assistants.ts`: the three assistant roles and local name preferences.
+- `tests/`: planning and assistant behavior tests.
 
-This is a standalone slice, not the private app or an AI assistant demo. Changes are temporary and reset on reload. It does not connect to calendars, databases or messaging. Capacity assumes 45 minutes per task and does not deduplicate overlapping calendar blocks.
+The demo does not connect to a calendar, messaging service, or AI provider. Sample task changes reset on reload; assistant names are the only saved preferences. Capacity assumes 45 minutes per task and does not deduplicate overlapping calendar blocks.

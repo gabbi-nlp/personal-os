@@ -1,1 +1,74 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personal OS · Planning Engine</title><link rel="stylesheet" href="./styles.css"></head><body><main><header><p class="eyebrow">PORTFOLIO DEMO</p><h1>Personal OS</h1><p>See what needs attention, how much time you have, and what comes next.</p></header><div class="controls"><label>Planning day <input id="date" type="date"></label><button id="reset" type="button">Reset sample</button></div><p id="capacity" role="status"></p><section aria-labelledby="priorities-title"><h2 id="priorities-title">Top priorities</h2><ol id="priorities"></ol></section><section aria-labelledby="tasks-title"><h2 id="tasks-title">Sample tasks</h2><ul id="tasks"></ul></section><p id="feedback" role="status"></p><footer>Fictional data · No account needed · Changes reset on reload</footer></main><script type="module" src="./dist/demo.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal OS · Day Planner</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <aside class="sidebar">
+    <a class="brand" href="#main"><span aria-hidden="true">◎</span> Personal OS</a>
+    <nav aria-label="Dashboard sections">
+      <a href="#main" class="nav-home"><span aria-hidden="true">⌂</span> Home</a>
+      <a href="#schedule"><span aria-hidden="true">▦</span> Calendar</a>
+      <a href="#capacity"><span aria-hidden="true">◷</span> Capacity</a>
+      <a href="#task-board"><span aria-hidden="true">☷</span> Tasks</a>
+      <a href="#team"><span aria-hidden="true">✧</span> AI Team</a>
+    </nav>
+    <p>LOCAL PORTFOLIO DEMO</p>
+  </aside>
+  <main id="main">
+    <header class="intro">
+      <p id="brief-date" class="eyebrow"></p>
+      <h1 id="greeting">Good morning, Alex.</h1>
+      <p>A little clarity for the day ahead.</p>
+    </header>
+    <section class="surface brief" aria-labelledby="brief-title">
+      <header class="brief-head">
+        <span class="mascot blue mascot-lg" aria-hidden="true"><i></i></span>
+        <div>
+          <p id="brief-byline" class="eyebrow blue-text"></p>
+          <h2 id="brief-title">Today at a glance.</h2>
+          <p id="capacity" role="status" tabindex="-1"></p>
+        </div>
+        <a href="#team" id="meet-planner" class="button-link">Meet Eden</a>
+      </header>
+      <div class="brief-row" id="schedule">
+        <h3 class="eyebrow">Calendar</h3>
+        <p id="schedule-summary"></p>
+      </div>
+      <div class="brief-row brief-priorities">
+        <h3 class="eyebrow blue-text" id="priorities-title">For me today</h3>
+        <ol id="priorities" aria-labelledby="priorities-title"></ol>
+      </div>
+      <section class="brief-row team-section" id="team" aria-labelledby="team-title">
+        <div><h3 class="eyebrow" id="team-title">With the team</h3><p class="small">3 assistants</p></div>
+        <div>
+          <p class="team-note">Local previews, not live AI. Names stay in this browser.</p>
+          <div id="assistants"></div>
+          <p id="assistant-response" class="assistant-response" role="status" aria-live="polite">Choose a preview to see what each assistant can do.</p>
+          <div class="team-actions">
+            <button id="reset-names" class="quiet" type="button">Reset names</button>
+            <span id="name-status" class="small" role="status"></span>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section class="surface task-board" id="task-board" aria-labelledby="tasks-title">
+      <div class="task-head">
+        <div><p class="eyebrow blue-text">WORKSPACE</p><h2 id="tasks-title">Sample tasks</h2></div>
+        <div class="controls">
+          <label for="date">Planning day</label><input id="date" type="date">
+          <button id="reset" type="button">Reset sample</button>
+        </div>
+      </div>
+      <ul id="tasks"></ul>
+      <p id="feedback" role="status"></p>
+    </section>
+    <footer>Fictional data · No account needed · Task changes reset on reload</footer>
+  </main>
+  <script type="module" src="./dist/demo.js"></script>
+</body>
+</html>
